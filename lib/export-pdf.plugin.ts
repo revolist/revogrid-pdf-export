@@ -26,7 +26,10 @@ type PdfMakeWithFonts = typeof pdfMake & {
 };
 
 const pdfMakeWithFonts = pdfMake as PdfMakeWithFonts;
-const pdfFontsSource = pdfFonts as { pdfMake?: { vfs?: unknown }; vfs?: unknown };
+const pdfFontsSource = pdfFonts as {
+  pdfMake?: { vfs?: unknown };
+  vfs?: unknown;
+};
 const vfs = pdfFontsSource.pdfMake?.vfs ?? pdfFontsSource.vfs;
 
 if (typeof pdfMakeWithFonts.addVirtualFileSystem === 'function') {
@@ -38,7 +41,8 @@ if (typeof pdfMakeWithFonts.addVirtualFileSystem === 'function') {
 export class ExportPdfPlugin extends BasePlugin {
   async exportPdf(options: ExportPdfOptions = {}): Promise<void> {
     const resolvedOptions = resolvePdfOptions(options);
-    const documentDefinition = await this.getDocumentDefinition(resolvedOptions);
+    const documentDefinition =
+      await this.getDocumentDefinition(resolvedOptions);
 
     if (!documentDefinition) {
       return;
@@ -57,10 +61,15 @@ export class ExportPdfPlugin extends BasePlugin {
     return pdfMake.createPdf(documentDefinition).getBlob();
   }
 
-  async getDocumentDefinition(options: ExportPdfOptions = {}): Promise<TDocumentDefinitions | null> {
+  async getDocumentDefinition(
+    options: ExportPdfOptions = {},
+  ): Promise<TDocumentDefinitions | null> {
     const resolvedOptions = resolvePdfOptions(options);
     const data = await this.getData(resolvedOptions);
-    const documentDefinition = createPdfDocumentDefinition(data, resolvedOptions);
+    const documentDefinition = createPdfDocumentDefinition(
+      data,
+      resolvedOptions,
+    );
     const event = this.emit<BeforePdfExportDetail>('beforepdfexport', {
       data,
       documentDefinition,
@@ -74,7 +83,9 @@ export class ExportPdfPlugin extends BasePlugin {
     return event.detail.documentDefinition;
   }
 
-  private async getData(options: ResolvedExportPdfOptions): Promise<PdfTableData> {
+  private async getData(
+    options: ResolvedExportPdfOptions,
+  ): Promise<PdfTableData> {
     const [data, columns] = await Promise.all([
       this.getSource(options),
       this.getColumns(),
@@ -86,9 +97,14 @@ export class ExportPdfPlugin extends BasePlugin {
     };
   }
 
-  private async getSource(options: ResolvedExportPdfOptions): Promise<PdfTableData['data']> {
+  private async getSource(
+    options: ResolvedExportPdfOptions,
+  ): Promise<PdfTableData['data']> {
     const rowSources = await Promise.all(
-      ROW_TYPES.map(type => this.revogrid.getVisibleSource(type) as Promise<PdfTableData['data']>),
+      ROW_TYPES.map(
+        (type) =>
+          this.revogrid.getVisibleSource(type) as Promise<PdfTableData['data']>,
+      ),
     );
     const rows = rowSources.flat();
 
@@ -100,7 +116,9 @@ export class ExportPdfPlugin extends BasePlugin {
   }
 
   private async getColumns(): Promise<Pick<PdfTableData, 'headers' | 'props'>> {
-    const columnsPerType = await Promise.all(COLUMN_TYPES.map(type => this.getColumnsByType(type)));
+    const columnsPerType = await Promise.all(
+      COLUMN_TYPES.map((type) => this.getColumnsByType(type)),
+    );
 
     return columnsPerType.reduce<Pick<PdfTableData, 'headers' | 'props'>>(
       (result, source) => {
@@ -117,7 +135,9 @@ export class ExportPdfPlugin extends BasePlugin {
     );
   }
 
-  private async getColumnsByType(type: DimensionCols): Promise<Pick<PdfTableData, 'headers' | 'props'>> {
+  private async getColumnsByType(
+    type: DimensionCols,
+  ): Promise<Pick<PdfTableData, 'headers' | 'props'>> {
     const store = await this.revogrid.getColumnStore(type);
     const source = store.get('source') as ColumnRegular[];
     const virtualIndexes = store.get('items') as number[];
@@ -126,7 +146,7 @@ export class ExportPdfPlugin extends BasePlugin {
     const names: string[] = [];
     const props: PdfTableData['props'] = [];
 
-    virtualIndexes.forEach(index => {
+    virtualIndexes.forEach((index) => {
       const column = source[index];
 
       if (!column) {
@@ -146,8 +166,14 @@ export class ExportPdfPlugin extends BasePlugin {
     };
   }
 
-  private getGroupHeaders(depth: number, groups: ColumnGroups, virtualIndexes: number[]): string[][] {
-    const rows = Array.from({ length: depth }, () => Array.from({ length: virtualIndexes.length }, () => ''));
+  private getGroupHeaders(
+    depth: number,
+    groups: ColumnGroups,
+    virtualIndexes: number[],
+  ): string[][] {
+    const rows = Array.from({ length: depth }, () =>
+      Array.from({ length: virtualIndexes.length }, () => ''),
+    );
 
     for (let level = 0; level < depth; level += 1) {
       const levelGroups = groups[level];
@@ -156,7 +182,7 @@ export class ExportPdfPlugin extends BasePlugin {
         continue;
       }
 
-      levelGroups.forEach(group => {
+      levelGroups.forEach((group) => {
         const firstGroupIndex = group.indexes[0];
         const visiblePosition = virtualIndexes.indexOf(firstGroupIndex);
 
