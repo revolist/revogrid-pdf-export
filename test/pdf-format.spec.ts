@@ -76,18 +76,33 @@ describe('pdf format', () => {
 
     expect(body.slice(2)).toEqual([
       [
-        { text: 'North & <East> "Sales"', colSpan: 3, style: 'groupRow', margin: [0, 0, 0, 0] },
+        {
+          text: 'North & <East> "Sales"',
+          colSpan: 3,
+          style: 'groupRow',
+          margin: [0, 0, 0, 0],
+        },
         '',
         '',
       ],
       [
-        { text: 'Hardware', colSpan: 3, style: 'groupRow', margin: [12, 0, 0, 0] },
+        {
+          text: 'Hardware',
+          colSpan: 3,
+          style: 'groupRow',
+          margin: [12, 0, 0, 0],
+        },
         '',
         '',
       ],
       ['Alice', '31', ''],
       [
-        { text: 'Software', colSpan: 3, style: 'groupRow', margin: [12, 0, 0, 0] },
+        {
+          text: 'Software',
+          colSpan: 3,
+          style: 'groupRow',
+          margin: [12, 0, 0, 0],
+        },
         '',
         '',
       ],
@@ -108,8 +123,17 @@ describe('pdf format', () => {
       ],
     };
 
-    expect(createPdfTableBody(visible).slice(1).map(row => row[0])).toEqual([
-      { text: 'Collapsed', colSpan: 2, style: 'groupRow', margin: [0, 0, 0, 0] },
+    expect(
+      createPdfTableBody(visible)
+        .slice(1)
+        .map((row) => row[0]),
+    ).toEqual([
+      {
+        text: 'Collapsed',
+        colSpan: 2,
+        style: 'groupRow',
+        margin: [0, 0, 0, 0],
+      },
       { text: 'Filtered', colSpan: 2, style: 'groupRow', margin: [0, 0, 0, 0] },
       'Visible item',
       'Grand total',

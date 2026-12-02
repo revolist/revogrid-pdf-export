@@ -32,7 +32,7 @@ import { ExportPdfPlugin } from '@revolist/revogrid-pdf-export';
 grid.plugins = [ExportPdfPlugin];
 
 const plugins = await grid.getPlugins();
-const pdf = plugins.find(plugin => plugin instanceof ExportPdfPlugin);
+const pdf = plugins.find((plugin) => plugin instanceof ExportPdfPlugin);
 
 await pdf?.exportPdf({
   filename: 'orders.pdf',
@@ -75,15 +75,15 @@ const definition = await pdf.getDocumentDefinition({
 
 ## Options
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `filename` | `string` | `revogrid-export.pdf` | Download filename. `.pdf` is added automatically when omitted. |
-| `title` | `string` | `RevoGrid Export` | Title shown above the exported table. |
-| `pageOrientation` | `'portrait' \| 'landscape'` | `landscape` | PDF page orientation. |
-| `includeColumnHeaders` | `boolean` | `true` | Includes the column header row. |
-| `includeGroupHeaders` | `boolean` | `true` | Includes grouped column header rows when present. |
-| `maxRows` | `number` | unlimited | Limits exported data rows. |
-| `tableLayout` | `string` | `lightHorizontalLines` | [pdfmake table layout](https://pdfmake.github.io/docs/0.1/document-definition-object/tables/) name. |
+| Option                 | Type                        | Default                | Description                                                                                         |
+| ---------------------- | --------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------- |
+| `filename`             | `string`                    | `revogrid-export.pdf`  | Download filename. `.pdf` is added automatically when omitted.                                      |
+| `title`                | `string`                    | `RevoGrid Export`      | Title shown above the exported table.                                                               |
+| `pageOrientation`      | `'portrait' \| 'landscape'` | `landscape`            | PDF page orientation.                                                                               |
+| `includeColumnHeaders` | `boolean`                   | `true`                 | Includes the column header row.                                                                     |
+| `includeGroupHeaders`  | `boolean`                   | `true`                 | Includes grouped column header rows when present.                                                   |
+| `maxRows`              | `number`                    | unlimited              | Limits exported data rows.                                                                          |
+| `tableLayout`          | `string`                    | `lightHorizontalLines` | [pdfmake table layout](https://pdfmake.github.io/docs/0.1/document-definition-object/tables/) name. |
 
 ## Customization
 
@@ -92,13 +92,13 @@ The plugin emits a cancelable `beforepdfexport` event with `{ data, documentDefi
 Use it to adjust the [pdfmake document definition](https://pdfmake.github.io/docs/0.1/document-definition-object/), add metadata, change styles, or stop the export.
 
 ```ts
-grid.addEventListener('beforepdfexport', event => {
+grid.addEventListener('beforepdfexport', (event) => {
   event.detail.documentDefinition.info = {
     title: 'Orders Report',
     subject: 'Monthly order export',
   };
 
-  event.detail.documentDefinition.footer = currentPage => ({
+  event.detail.documentDefinition.footer = (currentPage) => ({
     text: `Page ${currentPage}`,
     alignment: 'center',
     fontSize: 8,

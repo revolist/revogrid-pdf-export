@@ -1,6 +1,15 @@
-import type { Content, TableCell, TDocumentDefinitions } from 'pdfmake/interfaces';
+import type {
+  Content,
+  TableCell,
+  TDocumentDefinitions,
+} from 'pdfmake/interfaces';
 import { getGroupingName, GROUP_DEPTH, isGrouping } from '@revolist/revogrid';
-import type { ExportPdfOptions, PdfCellValue, PdfTableData, ResolvedExportPdfOptions } from './types';
+import type {
+  ExportPdfOptions,
+  PdfCellValue,
+  PdfTableData,
+  ResolvedExportPdfOptions,
+} from './types';
 
 export const DEFAULT_PDF_OPTIONS: ResolvedExportPdfOptions = {
   filename: 'revogrid-export.pdf',
@@ -11,11 +20,15 @@ export const DEFAULT_PDF_OPTIONS: ResolvedExportPdfOptions = {
   tableLayout: 'lightHorizontalLines',
 };
 
-export function resolvePdfOptions(options: ExportPdfOptions = {}): ResolvedExportPdfOptions {
+export function resolvePdfOptions(
+  options: ExportPdfOptions = {},
+): ResolvedExportPdfOptions {
   return {
     ...DEFAULT_PDF_OPTIONS,
     ...options,
-    filename: normalizePdfFilename(options.filename ?? DEFAULT_PDF_OPTIONS.filename),
+    filename: normalizePdfFilename(
+      options.filename ?? DEFAULT_PDF_OPTIONS.filename,
+    ),
   };
 }
 
@@ -70,17 +83,23 @@ export function createPdfTableBody(
   options: ExportPdfOptions = {},
 ): TableCell[][] {
   const resolvedOptions = resolvePdfOptions(options);
-  const rows = resolvedOptions.maxRows === undefined
-    ? data.data
-    : data.data.slice(0, Math.max(0, resolvedOptions.maxRows));
+  const rows =
+    resolvedOptions.maxRows === undefined
+      ? data.data
+      : data.data.slice(0, Math.max(0, resolvedOptions.maxRows));
   const headers = getHeaders(data, resolvedOptions);
   const body: TableCell[][] = [];
 
-  headers.forEach(headerRow => {
-    body.push(headerRow.map(value => ({ text: stringifyPdfCell(value), style: 'tableHeader' })));
+  headers.forEach((headerRow) => {
+    body.push(
+      headerRow.map((value) => ({
+        text: stringifyPdfCell(value),
+        style: 'tableHeader',
+      })),
+    );
   });
 
-  rows.forEach(row => {
+  rows.forEach((row) => {
     if (isGrouping(row)) {
       const depth = Math.max(0, Number(row[GROUP_DEPTH]) || 0);
       body.push([
@@ -94,7 +113,7 @@ export function createPdfTableBody(
       ]);
       return;
     }
-    body.push(data.props.map(prop => stringifyPdfCell(row[prop])));
+    body.push(data.props.map((prop) => stringifyPdfCell(row[prop])));
   });
 
   if (!body.length) {
@@ -121,7 +140,10 @@ export function stringifyPdfCell(value: PdfCellValue): string {
   return String(value);
 }
 
-function getHeaders(data: PdfTableData, options: ResolvedExportPdfOptions): string[][] {
+function getHeaders(
+  data: PdfTableData,
+  options: ResolvedExportPdfOptions,
+): string[][] {
   if (!options.includeColumnHeaders) {
     return [];
   }
@@ -133,7 +155,10 @@ function getHeaders(data: PdfTableData, options: ResolvedExportPdfOptions): stri
   return data.headers.length ? [data.headers[data.headers.length - 1]] : [];
 }
 
-function getHeaderRowCount(data: PdfTableData, options: ResolvedExportPdfOptions): number {
+function getHeaderRowCount(
+  data: PdfTableData,
+  options: ResolvedExportPdfOptions,
+): number {
   return getHeaders(data, options).length;
 }
 
