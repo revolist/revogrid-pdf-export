@@ -58,7 +58,9 @@ button?.addEventListener('click', async () => {
 
   try {
     const plugins = await grid.getPlugins();
-    const pdfPlugin = plugins.find((plugin: PluginBaseComponent) => plugin instanceof ExportPdfPlugin);
+    const pdfPlugin = plugins.find(
+      (plugin: PluginBaseComponent) => plugin instanceof ExportPdfPlugin,
+    );
     await (pdfPlugin as ExportPdfPlugin | undefined)?.exportPdf({
       filename: 'revogrid-demo.pdf',
       title: 'RevoGrid PDF Demo',

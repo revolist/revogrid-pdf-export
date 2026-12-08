@@ -1,6 +1,14 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 
-export type PdfCellValue = string | number | boolean | Date | null | undefined | Record<string, unknown> | unknown[];
+export type PdfCellValue =
+  | string
+  | number
+  | boolean
+  | Date
+  | null
+  | undefined
+  | Record<string, unknown>
+  | unknown[];
 
 export type PdfTableData = {
   headers: string[][];

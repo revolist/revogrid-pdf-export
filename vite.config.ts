@@ -13,10 +13,7 @@ export default defineConfig({
       fileName: 'revogrid-pdf-export',
     },
     rollupOptions: {
-      external: [
-        /^@revolist\/revogrid(\/.*)?$/,
-        /^pdfmake(\/.*)?$/,
-      ],
+      external: [/^@revolist\/revogrid(\/.*)?$/, /^pdfmake(\/.*)?$/],
       output: {
         exports: 'named',
         globals: {
